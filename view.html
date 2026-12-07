@@ -74,7 +74,7 @@ const restoreCard=()=>`<div class="card"><b>عندك بيانات سابقة؟</
 const ADM=f=>{alert('هذه العملية غير متاحة في وضع العرض فقط');return false;if(role=='a'||(f&&!DB.pw))return true;alert('هذه العملية غير متاحة في وضع العرض فقط');return false};
 const go=(v,u)=>{view=v;if(u!==undefined)cur=u;R();scrollTo(0,0)};
 const U=id=>DB.units.find(u=>u.id==id);
-const bar=(t,back)=>`<div class="bar">${back?`<button class="g" onclick="go('${back}')">→</button>`:''}<h1>${t}</h1><span class="sgn">م/ابراهيم الجمل</span></div>`;setInterval(()=>document.querySelectorAll('.bar').forEach(b=>{if(!b.querySelector('.sgn'))b.insertAdjacentHTML('beforeend','<span class="sgn">م/ابراهيم الجمل</span>')}),1000);
+const bar=(t,back)=>`<div class="bar">${back?`<button class="g" onclick="go('${back}')">→</button>`:''}<h1>${t}</h1><span class="sgn">اعداد م/ابراهيم الجمل</span></div>`;setInterval(()=>document.querySelectorAll('.bar').forEach(b=>{if(!b.querySelector('.sgn'))b.insertAdjacentHTML('beforeend','<span class="sgn">م/ابراهيم الجمل</span>')}),1000);
 const days=d=>d?Math.ceil((new Date(d)-new Date(new Date().toDateString()))/864e5):null;
 const bdg=d=>{const n=days(d);return n===null?'':n<0?'<span class="bd x">منتهي</span>':n<=30?`<span class="bd o">ينتهي بعد ${n} يوم</span>`:'<span class="bd">ساري</span>'};
 const rd=f=>new Promise(r=>{const i=new Image();i.onload=()=>{const k=Math.min(1,1100/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=i.width*k;c.height=i.height*k;c.getContext('2d').drawImage(i,0,0,c.width,c.height);r(c.toDataURL('image/jpeg',.72))};i.src=URL.createObjectURL(f)});
